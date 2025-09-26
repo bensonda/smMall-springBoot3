@@ -1,0 +1,104 @@
+server:
+  port: 8080
+mybatis-plus:
+  configuration:
+    default-enum-type-handler: com.baomidou.mybatisplus.core.handlers.MybatisEnumTypeHandler
+  global-config:
+    db-config:
+      update-strategy: not_null
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+spring:
+  application:
+    name: sm
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:mysql://${sm.db.host:192.168.8.3}:${sm.db.port:3306}/${sm.db.database}?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${sm.db.un:root}
+    password: ${sm.db.pw:123}
+  rabbitmq:
+    host: 192.168.8.3
+    port: 5672
+    virtual-host: /hm
+    username: hm
+    password: 123
+    listener:
+      simple:
+        acknowledge-mode: auto
+      type: simple
+      manual:
+        acknowledge-mode: manual
+  data:
+    mongodb:
+      uri: mongodb://192.168.8.3:27017/historyDB
+    redis:
+      host: 192.168.8.3
+      port: 6379
+      password: 324637
+      lettuce:
+        pool:
+          max-active: 10
+          max-idle: 10
+          min-idle: 1
+          time-between-eviction-runs: 10s
+  jackson:
+    default-property-inclusion: non_null # JSON处理时忽略非空字段
+  threads:
+    virtual:
+      enabled: true
+logging:
+  level:
+    com.sm: info
+  pattern:
+    dateformat: HH:mm:ss:SSS
+  file:
+    path: "logs/${spring.application.name}"
+knife4j:
+  enable: true
+  openapi:
+    title: ${sm.swagger.title:数码商城接口文档}
+    description: ${sm.swagger.desc:数码商城接口文档}
+    email: 11445522@itcast.cn
+    concat: jyh
+    url: https://www.itcast.cn
+    version: v1.0.0
+    group:
+      default:
+        group-name: default
+        api-rule: package
+        api-rule-resources:
+          - ${sm.swagger.package}
+sm:
+  jwt:
+    location: classpath:sm.jks
+    alias: hmall
+    password: hmall123
+    tokenTTL: 30m
+  auth:
+    excludePaths:
+      #      - /search/**
+      - /users/login
+      - /users/loginAdmin
+      - /users/register
+      - /items/**
+      - /hi
+  db:
+    database: sm
+  swagger:
+    title: "数码商城服务接口"
+    package: com.sm.controller
+  cart:
+    maxItems: 10
+alipay:
+  appId: 2021000148684569
+  merchantPrivateKey: MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCruNTsiHUX+RNp7NzfYvOKpYyroZGGnK59oKEdmnNA69jqLBa+uZ8dQUYf03pfy9slyBag2z4g+IgaMDLEW5ldlkXWLosl/v2774MkGJX7nbSRJ0n43BsRqw2dxkSwc3ZcjFl2p3OySHRHYHCxipO/6SLXwROR9XcAEE/n+PfdFGZoKM6+4B3SLhMqd/zJCCn0bq6oHMv24zK+3pARrLV3mA3yjWTDkKh7TR3BTG3XDktKBHHWOwuypWUwIjte9vwDgXnGDQzxy5z3vdHNOgblp94bZfA0iqTVes9NBNoV+kDcbxMm7FnafcLoORLs54k738CcJYyVX6yCWBTC0mIjAgMBAAECggEAC9ydoKUgaYKEC8oXy7p7FjWvTN/BPKowB2+EEZZspaxk9HANNil+SzgKDwK9rkZXofl7Tqs2VHK2fBCeQSAOrP9HXa8jX4GIp2W5ClJEcfgH1AsBuhYCLKtDKoXaktG2+Fedimuwuzz0A0YvIqRu5k/FX1/v6SIqkS+PRXfWL0gvU5XF7aHw5lAp34umIoKvtjLV1vciglHynJGOjELTNiBgojLv3LoW/GwWX/ev3d4Z5fEyo3I6TvGzU/w/tjyhJTsAm+RzORFrffeOpFoqGicsYSJjQY81udIP/xpJrsLA2R9ypXHpFOrR5KpggqzpaCr+bhM4NVVMmP0kWYTw0QKBgQDpuHV/45X33uzmfrXsWO31Fd3N0l4+UR5JxwPGOptl2OxOYKm+ONk6KM0xTCWMUtQvzaLMSD8UCJW+cQUR0twCuqIMpvFtiUm7vV6MgKNk8xgKYShVrqOK0gVrj2yNoVtzdCuR3VNCjR40D6CHX/rxJUYJbQBIvPWr6tSFsq9J+wKBgQC8F2gf5cI6vv/K6cNwgbMMKQLEWGAWsrF1+UJEgagaIGs9Ikje8NkJopHcge23+k3puEMTu72M8gxbKFHwr/674TWA+fOUPRjy2X/6fTtkdcw/m1I43WpH0SQx2sIoUU8Ic7n9Tor6+wrp+gBcNyvP13fr8Od/MPEo5TpO14O3+QKBgQC6ivOdg7SrBk7nGbNyVPh4aV+Da6i07GHUWPf2O8jUXXMei6Bvp0gaV36PHkvJ2EJrdSG/EtrlzoRWYDa/pyDbPMMifgysdKtZIShZ1EKVzEEf57QdzynRHxgcZXkrAeLQH6S244QU1jWJL//cjQrpdeqUk19qrwcWlHPT0m5+CQKBgGmZUpIl8kf9F6saVumBR76Z/72wSDI2HL+5M2U2zePtM4fdCcBww8lPBkkggQ/7bWa8VpxrmN3avukm1+ojRQbCR8Gjkwc0zh750YoWaRPbttI3J5BZbuPnHUUIJl1wWMjMAC2gvRJvgw8dlrovF1/W/rLuS2nzVlG5cGT3RjIxAoGBAJbqqDroMBQsd8a1wZAbizWJZh98gcaTnf5/baTDSQx8lSmaSodcMm+A8COTrVciUJyy83jcfwvXV+1IfM+ReEa6j3Y1CpYm4BrcDaMaqXev2g6/WnKqAUjTYDws4WOhTqqiwLpXGV6IIT5aT/g7vBNu4KP3pke/7ZGkOxraUcEG
+  alipayPublicKey: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAq7jU7Ih1F/kTaezc32LziqWMq6GRhpyufaChHZpzQOvY6iwWvrmfHUFGH9N6X8vbJcgWoNs+IPiIGjAyxFuZXZZF1i6LJf79u++DJBiV+520kSdJ+NwbEasNncZEsHN2XIxZdqdzskh0R2BwsYqTv+ki18ETkfV3ABBP5/j33RRmaCjOvuAd0i4TKnf8yQgp9G6uqBzL9uMyvt6QEay1d5gN8o1kw5Coe00dwUxt1w5LSgRx1jsLsqVlMCI7Xvb8A4F5xg0M8cuc973RzToG5afeG2XwNIqk1XrPTQTaFfpA3G8TJuxZ2n3C6DkS7OeJO9/AnCWMlV+sglgUwtJiIwIDAQAB
+  notifyUrl: http://io.pay.com/api/alipay/notify
+  returnUrl: http://member/success.html
+  signType: RSA2
+  charset: utf-8
+  gatewayUrl: https://openapi-sandbox.dl.alipaydev.com/gateway.do
