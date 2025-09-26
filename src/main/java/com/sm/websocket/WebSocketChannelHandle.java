@@ -26,7 +26,7 @@ public class WebSocketChannelHandle extends SimpleChannelInboundHandler<TextWebS
     protected void channelRead0(ChannelHandlerContext channelHandlerContext, TextWebSocketFrame textWebSocketFrame) throws Exception {
         String json = textWebSocketFrame.text();
         Webtext bean = JSONUtil.toBean(json, Webtext.class);
-        System.out.println("读取内容："+bean.getMessage()+bean.getUserId()+bean.getToUserId());
+//        System.out.println("读取内容："+bean.getMessage()+bean.getUserId()+bean.getToUserId());
         ConcurrentHashMap<Long, Channel> session = sessionFactory.getSession();
         if (bean.getUserId()!=null && bean.getToUserId()==null && !session.containsKey(bean.getUserId())){
             session.put(bean.getUserId(),channelHandlerContext.channel());
